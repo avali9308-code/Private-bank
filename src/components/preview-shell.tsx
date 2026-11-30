@@ -53,7 +53,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
         </Link>
         <div className="nav-label">{isAdmin ? "Operator workspace" : "Client workspace"}</div>
         <nav className="nav-list" aria-label={isAdmin ? "Admin navigation preview" : "Client navigation preview"}>
-          {links.map((item, index) => {
+          {links.map((item) => {
             const Icon = item.icon;
             return (
               <Link key={item.label} href={item.href} aria-current={pathname === item.href || (item.href !== `/preview/${area}` && pathname.startsWith(`${item.href}/`)) ? "page" : undefined} className={pathname === item.href || (item.href !== `/preview/${area}` && pathname.startsWith(`${item.href}/`)) ? "nav-link active" : "nav-link"}>
