@@ -6,7 +6,7 @@ const shortcuts = [
   { href: "/preview/client/accounts", label: "View accounts", detail: "Account information", icon: Wallet },
   { href: "/preview/client/portfolio", label: "Portfolio", detail: "Valuation and allocation", icon: PieChart },
   { href: "/preview/client/documents", label: "Documents", detail: "Statements and files", icon: FileText },
-  { href: "/preview/client/settings", label: "Profile & settings", detail: "Personal information", icon: ShieldCheck }
+  { href: "/preview/client/profile", label: "Profile", detail: "Personal information", icon: ShieldCheck }
 ];
 
 export default function ClientPreviewPage() {
