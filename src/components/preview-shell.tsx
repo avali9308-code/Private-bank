@@ -4,20 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import {
-  Activity, Archive, Bell, BriefcaseBusiness, ChartLine, FileText,
-  FolderLock, LayoutDashboard, MessageSquare, Package, Settings, ShieldCheck,
-  Users, WalletCards
+  Activity, Archive, Bell, BriefcaseBusiness, TrendingUp, FileText,
+  Folder, LayoutDashboard, MessageSquare, Package, Settings, ShieldCheck,
+  Users, Wallet
 } from "lucide-react";
 
 type Area = "client" | "admin";
 
 const clientLinks = [
   { href: "/preview/client", label: "Overview", icon: LayoutDashboard },
-  { href: "/preview/client/accounts", label: "Accounts", icon: WalletCards },
+  { href: "/preview/client/accounts", label: "Accounts", icon: Wallet },
   { href: "/preview/client", label: "Portfolio", icon: ChartNoAxesCombined },
   { href: "/preview/client/holdings", label: "Holdings", icon: Briefcase },
   { href: "/preview/client/transactions", label: "Transactions", icon: Activity },
-  { href: "/preview/client/documents", label: "Documents", icon: FolderLock },
+  { href: "/preview/client/documents", label: "Documents", icon: Folder },
   { href: "/preview/client/statements", label: "Statements", icon: FileText },
   { href: "/preview/client/notifications", label: "Notifications", icon: Bell },
   { href: "/preview/client/messages", label: "Messages", icon: MessageSquare },
@@ -31,7 +31,7 @@ const adminLinks = [
   { href: "/preview/admin", label: "Portfolios", icon: ChartNoAxesCombined },
   { href: "/preview/admin/products", label: "Products", icon: Package },
   { href: "/preview/admin/reports", label: "Reports", icon: FileText },
-  { href: "/preview/admin/documents", label: "Documents", icon: FolderLock },
+  { href: "/preview/admin/documents", label: "Documents", icon: Folder },
   { href: "/preview/admin/audit", label: "Audit", icon: Archive },
   { href: "/preview/admin/settings", label: "Settings", icon: Settings }
 ];
