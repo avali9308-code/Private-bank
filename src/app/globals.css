@@ -262,3 +262,36 @@ a { color: inherit; text-decoration: none; }
   .profile-preview-grid { grid-template-columns:1fr; gap:10px; }
   .profile-preview-card { padding:15px; }
 }
+
+
+/* Dedicated admin directory and KYC workspaces */
+.admin-workspace-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:17px; }
+.admin-workspace-metric { display:flex; min-width:0; flex-direction:column; align-items:flex-start; padding:16px 17px; }
+.admin-workspace-metric .summary-value { margin-top:10px; font-size:23px; }
+.admin-workspace-metric .summary-foot { margin-top:5px; line-height:1.5; }
+.directory-filter-row { display:flex; align-items:center; gap:7px; overflow-x:auto; border-bottom:1px solid #edf0ed; padding:12px 20px; scrollbar-width:none; }
+.directory-filter-row::-webkit-scrollbar { display:none; }
+.directory-filter { display:inline-flex; min-height:29px; flex:0 0 auto; align-items:center; border:1px solid transparent; border-radius:7px; padding:0 11px; color:#849188; font-size:10px; }
+.directory-filter.active { border-color:#dfe8e0; color:var(--forest); background:#f2f7f2; font-weight:600; }
+.directory-guidance { display:flex; align-items:flex-start; gap:12px; margin-top:14px; padding:17px 18px; }
+.directory-guidance h3 { margin:1px 0 5px; color:#425348; font-size:11px; font-weight:650; }
+.directory-guidance p { margin:0; color:#89958d; font-size:10px; line-height:1.7; }
+.kyc-queue-tabs { display:flex; align-items:center; gap:5px; overflow-x:auto; border-bottom:1px solid #edf0ed; padding:11px 20px 0; scrollbar-width:none; }
+.kyc-queue-tabs::-webkit-scrollbar { display:none; }
+.kyc-queue-tab { display:inline-flex; min-height:36px; flex:0 0 auto; align-items:center; gap:8px; border-bottom:2px solid transparent; padding:0 10px; color:#87938b; font-size:10px; }
+.kyc-queue-tab span { color:#a0aaa3; font-variant-numeric:tabular-nums; }
+.kyc-queue-tab.active { border-bottom-color:var(--forest); color:var(--forest); font-weight:650; }
+.kyc-policy-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.kyc-policy-grid .directory-guidance { min-width:0; }
+@media (max-width:900px) {
+  .admin-workspace-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  .admin-workspace-metrics { gap:9px; }
+  .admin-workspace-metric { padding:13px 14px; }
+  .admin-workspace-metric .summary-value { font-size:19px; }
+  .directory-filter-row { padding:10px 14px; }
+  .kyc-queue-tabs { padding:9px 12px 0; }
+  .kyc-policy-grid { grid-template-columns:1fr; gap:9px; }
+  .directory-guidance { padding:14px; }
+}
