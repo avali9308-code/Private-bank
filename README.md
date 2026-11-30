@@ -3,7 +3,7 @@
 Security-first, single-operator private banking and wealth-management information platform.
 
 ## Status
-Architecture-first development. This repository is public temporarily by owner decision. Never commit secrets, real client data, identity documents, production exports, private keys, or environment files.
+Foundation build in progress. Architecture, data-model, API/security, and experience specifications are committed. A Next.js 15 UI scaffold and non-operational Client/Admin design previews are now present. Authentication, database connectivity, protected APIs, and production operations are not implemented. This repository is public temporarily by owner decision. Never commit secrets, real client data, identity documents, production exports, private keys, or environment files.
 
 ## Product model
 - One human operator: SUPER_ADMIN
