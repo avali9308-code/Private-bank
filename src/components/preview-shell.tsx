@@ -57,6 +57,25 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         closeMore();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const menu = moreMenuRef.current;
+      if (!menu) return;
+      const focusable = Array.from(menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (!menu.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
