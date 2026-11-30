@@ -26,7 +26,7 @@
 | products | categoryId + status; type + status; riskLevel + status | Product catalogue filters |
 | portfolio_positions | unique portfolioId + productId | Position lookup per portfolio |
 | portfolio_transactions | portfolioId + tradeDate; status + createdAt | Transaction history and operations queue |
-| portfolio_valuations | unique portfolioId + asOf + baseCurrency | Snapshot lookup |
+| portfolio_valuations | unique portfolioId + asOf + baseCurrency | Snapshot lookup |\n| position_valuations | unique portfolioValuationId + positionId; positionId + pricedAt | Per-position snapshot detail |\n| fx_rates | unique baseCurrency + quoteCurrency + source + asOf | Timestamped FX observation lookup |
 | documents | clientId + classification + status | Client document centre and review |
 | notifications | clientId + status + createdAt; status + scheduledAt | Inbox and delivery queue |
 | messages | conversationId + createdAt | Thread pagination |
