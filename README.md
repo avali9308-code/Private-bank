@@ -3,7 +3,7 @@
 Security-first, single-operator private banking and wealth-management information platform.
 
 ## Status
-Foundation build in progress. Architecture, data-model, API/security, and experience specifications are committed. A Next.js 15 UI scaffold and non-operational Client/Admin design previews are now present. Authentication, database connectivity, protected APIs, and production operations are not implemented. This repository is public temporarily by owner decision. Never commit secrets, real client data, identity documents, production exports, private keys, or environment files.
+Foundation build in progress. Architecture, data-model, API/security, and experience specifications are committed. A Next.js 15 UI scaffold and non-operational Client/Admin design previews are now present, with dedicated module workspaces for profile, client servicing, KYC, portfolio oversight, products, reports, documents, audit, and system settings. Authentication, database connectivity, protected APIs, and production operations are not implemented. This repository is public temporarily by owner decision. Never commit secrets, real client data, identity documents, production exports, private keys, or environment files.
 
 ## Product model
 - One human operator: SUPER_ADMIN
@@ -30,9 +30,11 @@ The initial Next.js 15 App Router scaffold is now present under `src/app`.
 - `/` — project landing page and preview entry point
 - `/preview/client` — client dashboard design preview
 - `/preview/admin` — operator dashboard design preview
-- `/preview/[area]/[section]` — non-functional module placeholders for navigation review
+- `/preview/client/profile` — structured profile-information preview
+- `/preview/client/[section]` — client account, portfolio, holdings, transaction, document, statement, notification, message, and settings previews
+- `/preview/admin/[section]` — dedicated client directory, KYC & risk, portfolio, product catalogue, reporting, document, audit, and system-settings workspaces
 
-The preview routes are public and are not authenticated or authorized. They contain no live client or financial data and must not be treated as operational banking pages. Authentication and server-side authorization must be implemented before protected data or actions are added.
+The preview routes are public and are not authenticated or authorized. They contain no live client or financial data; search, filtering, export, review, and configuration controls are intentionally disabled. No database or storage service is connected. These pages must not be treated as operational banking pages. Authentication and server-side authorization must be implemented before protected data or actions are added.
 
 Local development:
 1. Install Node.js 20.9+ and npm.
