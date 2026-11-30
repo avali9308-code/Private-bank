@@ -6,13 +6,14 @@ import type { ReactNode } from "react";
 import {
   Activity, Archive, Bell, Briefcase, TrendingUp, FileText,
   Folder, LayoutDashboard, MessageSquare, Package, Settings, ShieldCheck,
-  Users, Wallet
+  Users, Wallet, UserRound
 } from "lucide-react";
 
 type Area = "client" | "admin";
 
 const clientLinks = [
   { href: "/preview/client", label: "Overview", icon: LayoutDashboard },
+  { href: "/preview/client/profile", label: "Profile", icon: UserRound },
   { href: "/preview/client/accounts", label: "Accounts", icon: Wallet },
   { href: "/preview/client/portfolio", label: "Portfolio", icon: TrendingUp },
   { href: "/preview/client/holdings", label: "Holdings", icon: Briefcase },
