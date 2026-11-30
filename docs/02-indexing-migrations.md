@@ -15,7 +15,7 @@
 | Table | Index / unique key | Query it supports |
 |---|---|---|
 | users | unique email; status + deletedAt | Sign-in and active-user administration |
-| session_records | userId + revokedAt + expiresAt; expiresAt | Session validation/revocation and cleanup |
+| session_records | userId + revokedAt + expiresAt; expiresAt | Session validation/revocation and cleanup |\n| one_time_tokens | userId + purpose + consumedAt + expiresAt; expiresAt | One-time token validation and expiry cleanup |
 | user_roles | userId + revokedAt; roleId + revokedAt | Effective role lookup |
 | clients | status + deletedAt; unique clientNumber | Client list and direct lookup |
 | client_profiles | legalLastName + legalFirstName; residencyCountry | Admin search and filtering |
