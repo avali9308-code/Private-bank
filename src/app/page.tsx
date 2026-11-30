@@ -17,7 +17,7 @@ export default function HomePage() {
           A considered view of private wealth.
         </h1>
         <p className="page-subtitle" style={{ maxWidth: 560, marginTop: 16 }}>
-          A secure information platform designed for discreet client servicing and clear portfolio oversight.
+          A wealth-management information platform concept designed for discreet client servicing and clear portfolio oversight.
         </p>
         <div className="notice" style={{ marginTop: 26 }}>
           <ShieldCheck size={17} />
