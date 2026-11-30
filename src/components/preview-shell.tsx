@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Activity, Archive, Bell, Briefcase, TrendingUp, FileText,
   Folder, LayoutDashboard, MessageSquare, Package, Settings, ShieldCheck,
@@ -45,6 +45,18 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
   const primaryLinks = links.filter((item) => primaryHrefs.includes(item.href));
   const secondaryLinks = links.filter((item) => !primaryHrefs.includes(item.href));
   const [moreOpen, setMoreOpen] = useState(false);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!moreOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMoreOpen(false);
+        moreButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [moreOpen]);
   const isSecondaryActive = secondaryLinks.some((item) => pathname === item.href || pathname.startsWith(item.href + "/"));
 
   return (
@@ -83,7 +95,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
               <Icon size={18} strokeWidth={1.8} aria-hidden="true" /><span>{item.label === "Overview" ? "Home" : item.label}</span>
             </Link>;
           })}
-          <button type="button" className={moreOpen || isSecondaryActive ? "mobile-nav-link active" : "mobile-nav-link"} aria-expanded={moreOpen} aria-controls="mobile-more-menu" onClick={() => setMoreOpen((open) => !open)}>
+          <button ref={moreButtonRef} type="button" className={moreOpen || isSecondaryActive ? "mobile-nav-link active" : "mobile-nav-link"} aria-haspopup="true" aria-expanded={moreOpen} aria-controls="mobile-more-menu" onClick={() => setMoreOpen((open) => !open)}>
             <span className="mobile-more-icon">•••</span><span>More</span>
           </button>
         </nav>
