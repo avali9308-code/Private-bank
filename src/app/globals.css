@@ -391,3 +391,28 @@ a { color: inherit; text-decoration: none; }
     transition-duration:0.01ms !important;
   }
 }
+
+/* Table readability and compact layout finishing */
+.table-scroll {
+  max-width:100%;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:#cbd6cd #f7f9f7;
+}
+.data-table { min-width:760px; }
+.data-table th { line-height:1.45; }
+.module-empty { border-top:1px solid #f0f2f0; }
+.page-heading > div,.section-heading > div,.panel-head > div { min-width:0; }
+.panel-note { line-height:1.5; }
+.shortcut-card:focus-visible,.admin-workspace-card:focus-visible {
+  border-color:#9caf9f;
+  background:#fbfdfb;
+}
+@media (max-width:760px) {
+  .table-scroll { margin-inline:0; }
+  .data-table th { padding:12px 14px; }
+  .module-empty { min-height:210px; padding:24px 16px; }
+  .module-empty .empty-copy { line-height:1.65; }
+  .panel-note { font-size:10px; }
+}
