@@ -1,4 +1,4 @@
-import { CalendarDays, CircleDollarSign, FileText, ShieldCheck } from "lucide-react";
+import { CalendarDays, Wallet, FileText, ShieldCheck } from "lucide-react";
 import { PreviewShell } from "@/components/preview-shell";
 
 export default function ClientPreviewPage() {
@@ -38,7 +38,7 @@ export default function ClientPreviewPage() {
             <span className="panel-note">Informational only</span>
           </div>
           <div className="empty-state">
-            <span className="empty-icon"><CircleDollarSign size={19} /></span>
+            <span className="empty-icon"><Wallet size={19} /></span>
             <h3 className="empty-title">No portfolio valuation available</h3>
             <p className="empty-copy">When verified valuation records are connected, this area will show portfolio composition, currency, valuation date, and methodology.</p>
           </div>
