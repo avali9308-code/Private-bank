@@ -224,6 +224,11 @@ model User {
   clientNotes     ClientNote[] @relation("ClientNoteAuthor")
   sentMessages    Message[]
   updatedSettings SystemSetting[] @relation("SettingUpdater")
+  uploadedDocuments Document[] @relation("DocumentUploader")
+  conversationMemberships ConversationMember[]
+  recordedTransactions PortfolioTransaction[] @relation("TransactionRecorder")
+  assessedRiskProfiles RiskProfileVersion[] @relation("RiskAssessor")
+  assignedRoles UserRole[] @relation("RoleAssigner")
 
   @@index([status, deletedAt])
   @@index([createdAt])
@@ -354,6 +359,7 @@ model UserRole {
 
   user User @relation(fields: [userId], references: [id], onDelete: Restrict)
   role Role @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  assigner User? @relation("RoleAssigner", fields: [assignedBy], references: [id], onDelete: Restrict)
 
   @@unique([userId, roleId])
   @@index([roleId, revokedAt])
@@ -545,6 +551,7 @@ model RiskProfileVersion {
   nextReviewAt        DateTime? @db.Timestamptz(6)
 
   client Client @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  assessor User @relation("RiskAssessor", fields: [assessedByUserId], references: [id], onDelete: Restrict)
 
   @@unique([clientId, version])
   @@index([clientId, assessedAt])
@@ -698,6 +705,7 @@ model PortfolioTransaction {
 
   portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Restrict)
   product   Product?  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  recorder  User?     @relation("TransactionRecorder", fields: [recordedBy], references: [id], onDelete: Restrict)
   reversalOf PortfolioTransaction? @relation("TransactionReversal", fields: [reversalOfId], references: [id], onDelete: Restrict)
   reversals PortfolioTransaction[]  @relation("TransactionReversal")
 
@@ -749,7 +757,7 @@ model Document {
   archivedAt      DateTime?              @db.Timestamptz(6)
 
   client       Client?            @relation(fields: [clientId], references: [id], onDelete: Restrict)
-  uploadedBy   User               @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  uploadedBy   User               @relation("DocumentUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
   kycLinks     KycDocumentLink[]
 
   @@index([clientId, classification, status])
