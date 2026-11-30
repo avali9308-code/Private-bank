@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Activity, Archive, Bell, Briefcase, TrendingUp, FileText,
   Folder, LayoutDashboard, MessageSquare, Package, Settings, ShieldCheck,
@@ -41,6 +41,11 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
   const pathname = usePathname();
   const isAdmin = area === "admin";
   const links = isAdmin ? adminLinks : clientLinks;
+  const primaryHrefs = isAdmin ? ["/preview/admin", "/preview/admin/clients", "/preview/admin/kyc-risk", "/preview/admin/portfolios"] : ["/preview/client", "/preview/client/accounts", "/preview/client/portfolio", "/preview/client/documents"];
+  const primaryLinks = links.filter((item) => primaryHrefs.includes(item.href));
+  const secondaryLinks = links.filter((item) => !primaryHrefs.includes(item.href));
+  const [moreOpen, setMoreOpen] = useState(false);
+  const isSecondaryActive = secondaryLinks.some((item) => pathname === item.href || pathname.startsWith(item.href + "/"));
 
   return (
     <div className="shell">
@@ -57,7 +62,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
           {links.map((item) => {
             const Icon = item.icon;
             return (
-              <Link key={item.label} href={item.href} aria-current={pathname === item.href || (item.href !== `/preview/${area}` && pathname.startsWith(`${item.href}/`)) ? "page" : undefined} className={pathname === item.href || (item.href !== `/preview/${area}` && pathname.startsWith(`${item.href}/`)) ? "nav-link active" : "nav-link"}>
+              <Link key={item.label} href={item.href} title={item.label} aria-current={pathname === item.href || (item.href !== `/preview/${area}` && pathname.startsWith(`${item.href}/`)) ? "page" : undefined} className={pathname === item.href || (item.href !== `/preview/${area}` && pathname.startsWith(`${item.href}/`)) ? "nav-link active" : "nav-link"}>
                 <Icon size={16} strokeWidth={1.7} aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
@@ -70,6 +75,31 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
         </div>
       </aside>
       <div className="main-area">
+        <nav className="mobile-primary-nav" aria-label={isAdmin ? "Primary operator navigation" : "Primary client navigation"}>
+          {primaryLinks.map((item) => {
+            const Icon = item.icon;
+            const active = pathname === item.href || pathname.startsWith(item.href + "/");
+            return <Link key={item.href} href={item.href} className={active ? "mobile-nav-link active" : "mobile-nav-link"} aria-current={active ? "page" : undefined}>
+              <Icon size={18} strokeWidth={1.8} aria-hidden="true" /><span>{item.label === "Overview" ? "Home" : item.label}</span>
+            </Link>;
+          })}
+          <button type="button" className={moreOpen || isSecondaryActive ? "mobile-nav-link active" : "mobile-nav-link"} aria-expanded={moreOpen} aria-controls="mobile-more-menu" onClick={() => setMoreOpen((open) => !open)}>
+            <span className="mobile-more-icon">•••</span><span>More</span>
+          </button>
+        </nav>
+        {moreOpen && <div className="mobile-more-backdrop" onClick={() => setMoreOpen(false)} />}
+        {moreOpen && <nav id="mobile-more-menu" className="mobile-more-menu" aria-label="More navigation">
+          <div className="mobile-more-heading"><span>{isAdmin ? "Management" : "Your account"}</span><button type="button" onClick={() => setMoreOpen(false)} aria-label="Close menu">×</button></div>
+          <div className="mobile-more-grid">
+            {secondaryLinks.map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href || pathname.startsWith(item.href + "/");
+              return <Link key={item.href} href={item.href} className={active ? "mobile-more-link active" : "mobile-more-link"} onClick={() => setMoreOpen(false)}>
+                <Icon size={18} aria-hidden="true" /><span>{item.label}</span>
+              </Link>;
+            })}
+          </div>
+        </nav>}
         <header className="topbar">
           <span className="topbar-title">{isAdmin ? "Operator workspace" : "Client portal"}</span>
           <span className="preview-pill">Design preview · No authentication</span>
