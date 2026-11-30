@@ -912,3 +912,21 @@ a { color: inherit; text-decoration: none; }
   outline-offset:3px;
 }
 #main-content:focus { outline:none; }
+
+/* Keep supporting copy legible without changing the restrained visual palette */
+.section-caption,
+.panel-note,
+.metric-foot,
+.empty-copy,
+.workspace-description,
+.shortcut-detail,
+.sidebar-foot,
+.nav-label,
+.module-breadcrumb,
+.empty-state-label {
+  color:#68766f;
+}
+.metric-topline,
+.compact-empty {
+  color:#68766f;
+}
