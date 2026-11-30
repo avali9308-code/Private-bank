@@ -32,12 +32,12 @@ export default async function PreviewModulePage({ params }: { params: Promise<{ 
   const { area, section } = await params;
   const modules = area === "client" ? clientModules : area === "admin" ? adminModules : null;
   if (!modules || !modules[section]) notFound();
-  const module = modules[section];
+  const moduleConfig = modules[section];
   const backHref = area === "admin" ? "/preview/admin" : "/preview/client";
 
   return <PreviewShell area={area as "client" | "admin"}>
-    <div className="module-breadcrumb"><Link href={backHref}><ArrowLeft size={14} /> Overview</Link><span>/</span><span>{module.title}</span></div>
-    <div className="page-heading module-heading"><div><div className="eyebrow">{area === "admin" ? "Operator workspace" : "Client portal"} / {module.title}</div><h1 className="page-title">{module.title}</h1><p className="page-subtitle">{module.description}</p></div><span className="data-status"><span className="status-dot" /> Preview only</span></div>
+    <div className="module-breadcrumb"><Link href={backHref}><ArrowLeft size={14} /> Overview</Link><span>/</span><span>{moduleConfig.title}</span></div>
+    <div className="page-heading module-heading"><div><div className="eyebrow">{area === "admin" ? "Operator workspace" : "Client portal"} / {moduleConfig.title}</div><h1 className="page-title">{moduleConfig.title}</h1><p className="page-subtitle">{moduleConfig.description}</p></div><span className="data-status"><span className="status-dot" /> Preview only</span></div>
 
     <div className="module-summary-grid">
       <section className="panel module-summary"><span className="summary-icon"><ClipboardList size={17} /></span><span className="summary-label">Records available</span><span className="summary-value">—</span><span className="summary-foot">No connected data source</span></section>
@@ -46,15 +46,15 @@ export default async function PreviewModulePage({ params }: { params: Promise<{ 
     </div>
 
     <section className="panel module-table-panel">
-      <div className="panel-head module-table-head"><div><h2 className="panel-title">{module.intro}</h2><p className="section-caption">A structured view ready for authorised records.</p></div><span className="panel-note">0 records</span></div>
-      <div className="module-toolbar"><label className="module-search"><Search size={15} /><input aria-label={`Search ${module.title}`} placeholder={`Search ${module.title.toLowerCase()}`} disabled /></label><div className="module-toolbar-actions"><button className="module-filter" type="button" disabled><Filter size={14} /> Filters</button><button className="module-filter" type="button" disabled><Download size={14} /> Export</button></div></div>
-      <div className="module-view-row"><span>Workspace views</span><div>{module.actions.map((action) => <span className="module-view-chip" key={action}>{action}</span>)}</div></div>
-      <div className="table-scroll"><table className="data-table"><thead><tr>{module.columns.map((column) => <th key={column}>{column}</th>)}</tr></thead></table></div>
-      <div className="module-empty"><span className="empty-icon"><FileSearch size={19} /></span><h2 className="empty-title">{module.emptyTitle}</h2><p className="empty-copy">{module.emptyCopy}</p><span className="empty-state-label">No records to display</span></div>
+      <div className="panel-head module-table-head"><div><h2 className="panel-title">{moduleConfig.intro}</h2><p className="section-caption">A structured view ready for authorised records.</p></div><span className="panel-note">0 records</span></div>
+      <div className="module-toolbar"><label className="module-search"><Search size={15} /><input aria-label={`Search ${moduleConfig.title}`} placeholder={`Search ${moduleConfig.title.toLowerCase()}`} disabled /></label><div className="module-toolbar-actions"><button className="module-filter" type="button" disabled><Filter size={14} /> Filters</button><button className="module-filter" type="button" disabled><Download size={14} /> Export</button></div></div>
+      <div className="module-view-row"><span>Workspace views</span><div>{moduleConfig.actions.map((action) => <span className="module-view-chip" key={action}>{action}</span>)}</div></div>
+      <div className="table-scroll"><table className="data-table"><thead><tr>{moduleConfig.columns.map((column) => <th key={column}>{column}</th>)}</tr></thead></table></div>
+      <div className="module-empty"><span className="empty-icon"><FileSearch size={19} /></span><h2 className="empty-title">{moduleConfig.emptyTitle}</h2><p className="empty-copy">{moduleConfig.emptyCopy}</p><span className="empty-state-label">No records to display</span></div>
     </section>
 
     <section className="module-info-grid">
-      <div className="panel module-info-card"><span className="info-card-icon"><CircleHelp size={17} /></span><div><h3>About this workspace</h3><p>{module.description} This page is a visual layout preview; data access and actions are not enabled.</p></div></div>
+      <div className="panel module-info-card"><span className="info-card-icon"><CircleHelp size={17} /></span><div><h3>About this workspace</h3><p>{moduleConfig.description} This page is a visual layout preview; data access and actions are not enabled.</p></div></div>
       <div className="panel module-info-card"><span className="info-card-icon"><ShieldCheck size={17} /></span><div><h3>Data protection</h3><p>Records will require server-side authorisation and access checks before they can be displayed or changed.</p></div></div>
     </section>
   </PreviewShell>;
