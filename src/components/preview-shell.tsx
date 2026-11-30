@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import {
   Activity, Archive, Bell, BriefcaseBusiness, ChartLine, FileText,
@@ -12,7 +15,7 @@ const clientLinks = [
   { href: "/preview/client", label: "Overview", icon: LayoutDashboard },
   { href: "/preview/client/accounts", label: "Accounts", icon: WalletCards },
   { href: "/preview/client", label: "Portfolio", icon: ChartNoAxesCombined },
-  { href: "/preview/client/holdings", label: "Holdings", icon: BriefcaseBusiness },
+  { href: "/preview/client/holdings", label: "Holdings", icon: Briefcase },
   { href: "/preview/client/transactions", label: "Transactions", icon: Activity },
   { href: "/preview/client/documents", label: "Documents", icon: FolderLock },
   { href: "/preview/client/statements", label: "Statements", icon: FileText },
@@ -34,6 +37,7 @@ const adminLinks = [
 ];
 
 export function PreviewShell({ area, children }: { area: Area; children: ReactNode }) {
+  const pathname = usePathname();
   const isAdmin = area === "admin";
   const links = isAdmin ? adminLinks : clientLinks;
 
@@ -52,7 +56,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
           {links.map((item, index) => {
             const Icon = item.icon;
             return (
-              <Link key={item.label} href={item.href} className={index === 0 ? "nav-link active" : "nav-link"}>
+              <Link key={item.label} href={item.href} className={pathname === item.href ? "nav-link active" : "nav-link"}>
                 <Icon size={16} strokeWidth={1.7} aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
