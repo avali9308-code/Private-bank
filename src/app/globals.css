@@ -97,7 +97,7 @@ a { color: inherit; text-decoration: none; }
   .sidebar .nav-label, .sidebar-foot { display:none; }
   .nav-list { display:flex; overflow-x:auto; gap:5px; padding-bottom:2px; scrollbar-width:none; }
   .nav-list::-webkit-scrollbar { display:none; }
-  .nav-link { flex:0 0 auto; min-height:38px; padding:0 10px; font-size:12px; }
+  .nav-link { flex:0 0 auto; min-height:44px; padding:0 10px; font-size:12px; }
   .main-area { margin-left:0; }
   .topbar { height:54px; padding:0 16px; }
   .content { padding:24px 16px 36px; }
