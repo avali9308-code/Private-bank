@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Search, FileSearch, ShieldCheck, ClipboardList, CalendarClock, Filter, Download, Plus, CircleHelp } from "lucide-react";
+import { ArrowLeft, Search, FileSearch, ShieldCheck, ClipboardList, CalendarClock, Filter, Download, CircleHelp } from "lucide-react";
 import { PreviewShell } from "@/components/preview-shell";
 
 type ModuleConfig = { title: string; description: string; intro: string; columns: string[]; actions: string[]; emptyTitle: string; emptyCopy: string };
