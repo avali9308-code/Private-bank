@@ -217,6 +217,7 @@ model User {
   deletedAt       DateTime?    @db.Timestamptz(6)
 
   authAccounts    AuthAccount[]
+  oneTimeTokens   OneTimeToken[]
   sessions        SessionRecord[]
   userRoles       UserRole[]
   client          Client?
