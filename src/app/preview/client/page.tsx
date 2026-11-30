@@ -1,4 +1,4 @@
-import { CalendarDays, CircleDollarSign, FileClock, ShieldCheck } from "lucide-react";
+import { CalendarDays, CircleDollarSign, FileText, ShieldCheck } from "lucide-react";
 import { PreviewShell } from "@/components/preview-shell";
 
 export default function ClientPreviewPage() {
@@ -54,7 +54,7 @@ export default function ClientPreviewPage() {
               <div><div className="panel-title">Verification status</div><div className="panel-note" style={{ marginTop: 5 }}>Not connected</div></div>
             </div>
             <div style={{ display: "flex", gap: 11, alignItems: "flex-start" }}>
-              <FileClock size={17} color="#6b8575" />
+              <FileText size={17} color="#6b8575" />
               <div><div className="panel-title">Recent documents</div><div className="panel-note" style={{ marginTop: 5 }}>No documents available</div></div>
             </div>
             <div style={{ display: "flex", gap: 11, alignItems: "flex-start" }}>
