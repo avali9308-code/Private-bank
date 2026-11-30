@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "prisma generate",
+    "prisma:validate": "prisma validate"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -15,7 +17,8 @@
     "next": "^15.5.29",
     "react": "^19.2.9",
     "react-dom": "^19.2.9",
-    "tailwind-merge": "^2.6.0"
+    "tailwind-merge": "^2.6.0",
+    "@prisma/client": "^6.19.0"
   },
   "devDependencies": {
     "@types/node": "^22.13.0",
@@ -26,6 +29,7 @@
     "tailwindcss": "^3.4.17",
     "postcss": "^8.5.3",
     "autoprefixer": "^10.4.20",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "prisma": "^6.19.0"
   }
 }
