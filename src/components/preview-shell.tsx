@@ -46,12 +46,14 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
   const secondaryLinks = links.filter((item) => !primaryHrefs.includes(item.href));
   const [moreOpen, setMoreOpen] = useState(false);
   const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const moreMenuRef = useRef<HTMLElement>(null);
   const closeMore = () => {
     setMoreOpen(false);
     moreButtonRef.current?.focus();
   };
   useEffect(() => {
     if (!moreOpen) return;
+    moreMenuRef.current?.querySelector<HTMLElement>("a, button")?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         closeMore();
@@ -60,6 +62,9 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [moreOpen]);
+  useEffect(() => {
+    setMoreOpen(false);
+  }, [pathname]);
   const isSecondaryActive = secondaryLinks.some((item) => pathname === item.href || pathname.startsWith(item.href + "/"));
 
   return (
@@ -103,7 +108,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
           </button>
         </nav>
         {moreOpen && <button type="button" className="mobile-more-backdrop" aria-label="Close navigation menu" tabIndex={-1} onClick={closeMore} />}
-        {moreOpen && <nav id="mobile-more-menu" className="mobile-more-menu" aria-label="More navigation">
+        {moreOpen && <nav ref={moreMenuRef} id="mobile-more-menu" className="mobile-more-menu" aria-label="More navigation">
           <div className="mobile-more-heading"><span>{isAdmin ? "Management" : "Your account"}</span><button type="button" onClick={closeMore} aria-label="Close menu">×</button></div>
           <div className="mobile-more-grid">
             {secondaryLinks.map((item) => {
