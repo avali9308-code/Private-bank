@@ -40,7 +40,8 @@ Responsive presentation:
 - Mobile uses a dedicated top bar and fixed primary navigation with a secondary More menu; it is not a compressed desktop layout.
 - Empty table previews switch to readable field summaries on phones; full table headers remain available on larger screens.
 - Narrow layouts are specifically tuned down to 320 CSS pixels, with horizontal scrolling limited to data regions where a full table is needed.
-- Reduced-motion preferences and keyboard focus visibility are respected.
+- Reduced-motion preferences and keyboard focus visibility are respected; keyboard users can skip repeated navigation, and the mobile More menu manages focus, Escape dismissal, and Tab navigation.
+- Mobile module summaries use a two-column card layout with the final summary spanning the full row; supporting text contrast is tuned for legibility.
 
 The preview routes are public and are not authenticated or authorized. They contain no live client or financial data; search, filtering, export, review, and configuration controls are intentionally disabled. No database or storage service is connected. These pages must not be treated as operational banking pages. Authentication and server-side authorization must be implemented before protected data or actions are added.
 
