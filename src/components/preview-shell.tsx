@@ -56,7 +56,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
           {links.map((item, index) => {
             const Icon = item.icon;
             return (
-              <Link key={item.label} href={item.href} className={pathname === item.href ? "nav-link active" : "nav-link"}>
+              <Link key={item.label} href={item.href} aria-current={pathname === item.href || (item.href !== `/preview/${area}` && pathname.startsWith(`${item.href}/`)) ? "page" : undefined} className={pathname === item.href || (item.href !== `/preview/${area}` && pathname.startsWith(`${item.href}/`)) ? "nav-link active" : "nav-link"}>
                 <Icon size={16} strokeWidth={1.7} aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
