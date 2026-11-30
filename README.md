@@ -24,6 +24,24 @@ Next.js 15 App Router, React, strict TypeScript, Tailwind CSS, shadcn/ui, TanSta
 - docs/02-data-dictionary.md — table catalogue and data semantics
 - docs/02-indexing-migrations.md — indexes, PostgreSQL constraints, and migration controls
 
+## Application foundation
+
+The initial Next.js 15 App Router scaffold is now present under `src/app`.
+- `/` — project landing page and preview entry point
+- `/preview/client` — client dashboard design preview
+- `/preview/admin` — operator dashboard design preview
+- `/preview/[area]/[section]` — non-functional module placeholders for navigation review
+
+The preview routes are public and are not authenticated or authorized. They contain no live client or financial data and must not be treated as operational banking pages. Authentication and server-side authorization must be implemented before protected data or actions are added.
+
+Local development:
+1. Install Node.js 20.9+ and npm.
+2. Run `npm install`.
+3. Run `npm run dev`.
+4. Open `http://localhost:3000`.
+
+Before any production deployment, run `npm run typecheck`, `npm run lint`, and `npm run build`, then complete the security and access-control implementation and tests.
+
 ## Application and experience specifications
 - docs/03-api-auth.md — API conventions, Auth.js, MFA, authorization, audit, and private file access contract
 - docs/04-client-admin-experience.md — Client/Admin page structure, UX behavior, responsive rules, and acceptance criteria
