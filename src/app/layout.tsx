@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Private Banking Platform",
-  description: "A secure wealth-management information platform.",
+  title: "Private Banking Platform · Design Preview",
+  description: "A public design preview for a wealth-management information platform. No authentication or live financial data is connected.",
   robots: { index: false, follow: false }
 };
 
