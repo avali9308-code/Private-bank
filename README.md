@@ -1,0 +1,40 @@
+# Private Banking Platform
+
+Security-first, single-operator private banking and wealth-management information platform.
+
+## Status
+Architecture-first development. This repository is public temporarily by owner decision. Never commit secrets, real client data, identity documents, production exports, private keys, or environment files.
+
+## Product model
+- One human operator: SUPER_ADMIN
+- End users: CLIENT
+- No relationship-manager, adviser, or compliance-officer roles
+- Modular monolith; no microservices
+- Target scale: up to 1,000 clients, low concurrency
+
+## Planned stack
+Next.js 15 App Router, React, strict TypeScript, Tailwind CSS, shadcn/ui, TanStack Table, Recharts, React Hook Form, Zod, Next.js Route Handlers and Server Actions, Prisma, PostgreSQL, Auth.js, MFA, private Supabase Storage, Vercel.
+
+## First-stage design
+- docs/01-architecture.md — system architecture, module boundaries, page map, RBAC
+- docs/01-domain-er.md — conceptual domain ER model
+
+## Security baseline
+1. Deny by default; authorize every protected operation on the server.
+2. A client may access only records linked to their authenticated identity.
+3. Never trust client-supplied user IDs, roles, ownership, balances, or approval states.
+4. Financial records are append-only or corrected through traceable compensating entries.
+5. Sensitive operations are audited with actor, action, target, timestamp, outcome, and correlation ID.
+6. Uploaded files are private; issue short-lived signed URLs only after authorization.
+7. Secrets and personal data must never be committed.
+8. Informational portfolio values must not be represented as bank-held cash or executable trading balances.
+
+## Delivery phases
+1. Architecture, modules, page map, RBAC, conceptual ER
+2. PostgreSQL model, Prisma schema, constraints, indexes, migrations
+3. Auth, MFA, authorization, API contracts, audit and upload services
+4. Client and admin modules
+5. Deployment, operations, backup, restore, security verification
+
+## Scope boundary
+This is a wealth-management information system, not automatically a licensed bank, custodian, broker, payment institution, or source of guaranteed returns. Real-money custody, payment initiation, and trade execution require separately approved regulated integrations and legal review.
