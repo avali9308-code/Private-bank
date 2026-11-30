@@ -24,6 +24,10 @@ Next.js 15 App Router, React, strict TypeScript, Tailwind CSS, shadcn/ui, TanSta
 - docs/02-data-dictionary.md — table catalogue and data semantics
 - docs/02-indexing-migrations.md — indexes, PostgreSQL constraints, and migration controls
 
+## Application and experience specifications
+- docs/03-api-auth.md — API conventions, Auth.js, MFA, authorization, audit, and private file access contract
+- docs/04-client-admin-experience.md — Client/Admin page structure, UX behavior, responsive rules, and acceptance criteria
+
 ## Security baseline
 1. Deny by default; authorize every protected operation on the server.
 2. A client may access only records linked to their authenticated identity.
