@@ -1,56 +1,60 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FileSearch, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Search, FileSearch, ShieldCheck, ClipboardList, CalendarClock, Filter, Download, Plus, CircleHelp } from "lucide-react";
 import { PreviewShell } from "@/components/preview-shell";
 
-const clientModules: Record<string, { title: string; description: string }> = {
-  accounts: { title: "Accounts", description: "Account metadata and verified balances, when an approved source is connected." },
-  portfolio: { title: "Portfolio", description: "Portfolio valuation, allocation, currency, and methodology." },
-  holdings: { title: "Holdings", description: "Recorded positions with valuation timestamps and source details." },
-  transactions: { title: "Transactions", description: "A read-only history of recorded portfolio activity." },
-  documents: { title: "Documents", description: "Privately stored client documents and authorized access." },
-  statements: { title: "Statements", description: "Issued or uploaded account and portfolio statements." },
-  notifications: { title: "Notifications", description: "Important account and service updates." },
-  messages: { title: "Messages", description: "Private conversations available to authorized members." },
-  settings: { title: "Settings", description: "Profile preferences and account security controls." }
+type ModuleConfig = { title: string; description: string; intro: string; columns: string[]; actions: string[]; emptyTitle: string; emptyCopy: string };
+
+const clientModules: Record<string, ModuleConfig> = {
+  accounts: { title: "Accounts", description: "Account information and verified balance reporting.", intro: "Account directory", columns: ["Account", "Type", "Currency", "Status", "Available balance"], actions: ["Account overview", "Balance history"], emptyTitle: "No account records available", emptyCopy: "Account details and balances will appear here after verified account information is securely connected." },
+  portfolio: { title: "Portfolio", description: "Portfolio valuation, allocation, currency, and methodology.", intro: "Portfolio summary", columns: ["Portfolio", "Base currency", "Valuation date", "Market value", "Status"], actions: ["Allocation", "Valuation history"], emptyTitle: "No portfolio valuation available", emptyCopy: "Portfolio values will only be shown with a dated valuation, source, currency, and methodology." },
+  holdings: { title: "Holdings", description: "Recorded investment positions and valuation details.", intro: "Position register", columns: ["Investment", "Asset class", "Quantity", "Market value", "Price date"], actions: ["By asset class", "By currency"], emptyTitle: "No holdings recorded", emptyCopy: "Positions will be listed when verified portfolio records are available. No sample holdings are being displayed." },
+  transactions: { title: "Transactions", description: "A read-only history of recorded portfolio activity.", intro: "Transaction history", columns: ["Date", "Description", "Type", "Currency", "Amount", "Status"], actions: ["All activity", "Adjustments"], emptyTitle: "No transaction history", emptyCopy: "Recorded activity will appear here as a read-only history. Corrections will retain their audit trail." },
+  documents: { title: "Documents", description: "Privately stored client documents and authorised access.", intro: "Document library", columns: ["Document", "Category", "Date added", "File type", "Status"], actions: ["All documents", "Statements"], emptyTitle: "No documents available", emptyCopy: "Private documents will appear here after secure storage and access controls are implemented." },
+  statements: { title: "Statements", description: "Issued account and portfolio statements.", intro: "Statement archive", columns: ["Statement", "Period", "Account / portfolio", "Generated", "Status"], actions: ["Account statements", "Portfolio reports"], emptyTitle: "No statements issued", emptyCopy: "Statements will be listed here after an authorised statement source is connected." },
+  notifications: { title: "Notifications", description: "Important account and service updates.", intro: "Notification centre", columns: ["Subject", "Category", "Received", "Status"], actions: ["All notifications", "Unread"], emptyTitle: "You are all caught up", emptyCopy: "There are no notifications in this preview. Important service updates will appear here." },
+  messages: { title: "Messages", description: "Private conversations with the platform operator.", intro: "Your conversations", columns: ["Subject", "Last update", "Participants", "Status"], actions: ["All conversations", "Open"], emptyTitle: "No conversations yet", emptyCopy: "Secure conversations will be available after authentication and private messaging are implemented." },
+  settings: { title: "Settings", description: "Profile preferences and account security controls.", intro: "Personal settings", columns: ["Preference", "Current setting", "Description"], actions: ["Profile", "Security"], emptyTitle: "Settings are not connected", emptyCopy: "Profile changes and security controls are disabled in this design preview." }
 };
 
-const adminModules: Record<string, { title: string; description: string }> = {
-  clients: { title: "Client management", description: "Client directory, profiles, groups, and private operator notes." },
-  "kyc-risk": { title: "KYC & Risk", description: "Evidence review, decision history, and versioned risk profiles." },
-  portfolios: { title: "Portfolio oversight", description: "Portfolio records, positions, valuation snapshots, and history." },
-  products: { title: "Product catalogue", description: "Product definitions, terms, classification, and version history." },
-  reports: { title: "Reports", description: "Controlled report generation and authorized private exports." },
-  documents: { title: "Document oversight", description: "Private document metadata, classification, and retention." },
-  audit: { title: "Audit explorer", description: "Read-only, append-only security and operational events." },
-  settings: { title: "System settings", description: "Non-secret operational configuration and platform controls." }
+const adminModules: Record<string, ModuleConfig> = {
+  clients: { title: "Client management", description: "Client directory, profiles, groups, and private operator notes.", intro: "Client directory", columns: ["Client", "Reference", "Segment", "KYC status", "Relationship status", "Updated"], actions: ["All clients", "Groups"], emptyTitle: "No client records", emptyCopy: "The directory is empty because no client database is connected. No sample identities or personal information are shown." },
+  "kyc-risk": { title: "KYC & Risk", description: "Verification evidence, review history, and versioned risk profiles.", intro: "Review workspace", columns: ["Client reference", "Review type", "Submitted", "Risk level", "Review status"], actions: ["KYC reviews", "Risk assessments"], emptyTitle: "No reviews in queue", emptyCopy: "KYC evidence and risk assessments will appear here only after authorised records and secure document access are implemented." },
+  portfolios: { title: "Portfolio oversight", description: "Portfolio records, positions, valuation snapshots, and history.", intro: "Portfolio register", columns: ["Portfolio", "Client reference", "Base currency", "Valuation date", "Status"], actions: ["Portfolios", "Valuation history"], emptyTitle: "No portfolio records", emptyCopy: "Portfolio oversight will show verified records and valuation timestamps. No illustrative financial figures are used." },
+  products: { title: "Product catalogue", description: "Product definitions, terms, classification, and version history.", intro: "Product catalogue", columns: ["Product", "Category", "Issuer", "Currency", "Risk level", "Status"], actions: ["All products", "Categories"], emptyTitle: "Catalogue not populated", emptyCopy: "Product information can be added after product governance and approval workflows are implemented." },
+  reports: { title: "Reports", description: "Controlled report generation and authorised private exports.", intro: "Report library", columns: ["Report", "Type", "Period", "Generated", "Status"], actions: ["All reports", "Scheduled"], emptyTitle: "No reports generated", emptyCopy: "Reports and exports are unavailable in this preview. No files can be generated or downloaded." },
+  documents: { title: "Document oversight", description: "Private document metadata, classification, and retention.", intro: "Document register", columns: ["Document reference", "Classification", "Owner reference", "Scan status", "Added"], actions: ["All documents", "Quarantined"], emptyTitle: "No document records", emptyCopy: "Document metadata will be visible after private storage, malware scanning, and access controls are implemented." },
+  audit: { title: "Audit explorer", description: "Read-only review of append-only security and operational events.", intro: "Audit event log", columns: ["Timestamp", "Actor", "Action", "Target", "Outcome", "Reference"], actions: ["All events", "Denied actions"], emptyTitle: "No audit events available", emptyCopy: "Audit events are not generated in this preview. The production audit log will be append-only and access-controlled." },
+  settings: { title: "System settings", description: "Non-secret operational configuration and platform controls.", intro: "Platform configuration", columns: ["Setting", "Category", "Last updated", "Status"], actions: ["General", "Security"], emptyTitle: "System configuration is not connected", emptyCopy: "No settings are editable in this preview. Secrets and credentials will never be displayed in this workspace." }
 };
 
-export default async function PreviewModulePage({
-  params
-}: {
-  params: Promise<{ area: string; section: string }>;
-}) {
+export default async function PreviewModulePage({ params }: { params: Promise<{ area: string; section: string }> }) {
   const { area, section } = await params;
   const modules = area === "client" ? clientModules : area === "admin" ? adminModules : null;
   if (!modules || !modules[section]) notFound();
   const module = modules[section];
+  const backHref = area === "admin" ? "/preview/admin" : "/preview/client";
 
-  return (
-    <PreviewShell area={area as "client" | "admin"}>
-      <div className="page-heading">
-        <div>
-          <div className="eyebrow">{area === "admin" ? "Operator workspace" : "Client portal"} / Module preview</div>
-          <h1 className="page-title">{module.title}</h1>
-          <p className="page-subtitle">{module.description}</p>
-        </div>
-      </div>
-      <section className="panel">
-        <div className="empty-state">
-          <span className="empty-icon">{area === "admin" ? <ShieldCheck size={19} /> : <FileSearch size={19} />}</span>
-          <h2 className="empty-title">Module foundation only</h2>
-          <p className="empty-copy">This module has not been connected to authentication, a database, or live records. Its data model, access policy, and interactions will be implemented and tested before it is used operationally.</p>
-        </div>
-      </section>
-    </PreviewShell>
-  );
+  return <PreviewShell area={area as "client" | "admin"}>
+    <div className="module-breadcrumb"><Link href={backHref}><ArrowLeft size={14} /> Overview</Link><span>/</span><span>{module.title}</span></div>
+    <div className="page-heading module-heading"><div><div className="eyebrow">{area === "admin" ? "Operator workspace" : "Client portal"} / {module.title}</div><h1 className="page-title">{module.title}</h1><p className="page-subtitle">{module.description}</p></div><span className="data-status"><span className="status-dot" /> Preview only</span></div>
+
+    <div className="module-summary-grid">
+      <section className="panel module-summary"><span className="summary-icon"><ClipboardList size={17} /></span><span className="summary-label">Records available</span><span className="summary-value">—</span><span className="summary-foot">No connected data source</span></section>
+      <section className="panel module-summary"><span className="summary-icon"><CalendarClock size={17} /></span><span className="summary-label">Last updated</span><span className="summary-value summary-date">Not available</span><span className="summary-foot">No live update timestamp</span></section>
+      <section className="panel module-summary"><span className="summary-icon"><ShieldCheck size={17} /></span><span className="summary-label">Access mode</span><span className="summary-value summary-date">Preview</span><span className="summary-foot">No protected actions</span></section>
+    </div>
+
+    <section className="panel module-table-panel">
+      <div className="panel-head module-table-head"><div><h2 className="panel-title">{module.intro}</h2><p className="section-caption">A structured view ready for authorised records.</p></div><span className="panel-note">0 records</span></div>
+      <div className="module-toolbar"><div className="module-search"><Search size={15} /><span>Search {module.title.toLowerCase()}</span></div><div className="module-toolbar-actions"><span className="module-filter"><Filter size={14} /> Filters</span><span className="module-filter"><Download size={14} /> Export</span></div></div>
+      <div className="table-scroll"><table className="data-table"><thead><tr>{module.columns.map((column) => <th key={column}>{column}</th>)}</tr></thead></table></div>
+      <div className="module-empty"><span className="empty-icon"><FileSearch size={19} /></span><h2 className="empty-title">{module.emptyTitle}</h2><p className="empty-copy">{module.emptyCopy}</p><span className="empty-state-label">No records to display</span></div>
+    </section>
+
+    <section className="module-info-grid">
+      <div className="panel module-info-card"><span className="info-card-icon"><CircleHelp size={17} /></span><div><h3>About this workspace</h3><p>{module.description} This page is a visual layout preview; data access and actions are not enabled.</p></div></div>
+      <div className="panel module-info-card"><span className="info-card-icon"><ShieldCheck size={17} /></span><div><h3>Data protection</h3><p>Records will require server-side authorisation and access checks before they can be displayed or changed.</p></div></div>
+    </section>
+  </PreviewShell>;
 }
