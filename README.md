@@ -15,9 +15,14 @@ Architecture-first development. This repository is public temporarily by owner d
 ## Planned stack
 Next.js 15 App Router, React, strict TypeScript, Tailwind CSS, shadcn/ui, TanStack Table, Recharts, React Hook Form, Zod, Next.js Route Handlers and Server Actions, Prisma, PostgreSQL, Auth.js, MFA, private Supabase Storage, Vercel.
 
-## First-stage design
+## Architecture and database design
 - docs/01-architecture.md — system architecture, module boundaries, page map, RBAC
 - docs/01-domain-er.md — conceptual domain ER model
+- docs/01-rbac.md — role permission matrix and enforcement contract
+- prisma/schema.prisma — initial relational schema
+- prisma/seed.ts — idempotent two-role permission catalogue seed (does not create an admin)
+- docs/02-data-dictionary.md — table catalogue and data semantics
+- docs/02-indexing-migrations.md — indexes, PostgreSQL constraints, and migration controls
 
 ## Security baseline
 1. Deny by default; authorize every protected operation on the server.
