@@ -54,7 +54,44 @@ export default async function PreviewModulePage({ params }: { params: Promise<{ 
       <p className="profile-preview-note"><ShieldCheck size={15} /> Profile values and security controls are intentionally unavailable in this public design preview.</p>
     </section>}
 
-    {!(area === "client" && section === "profile") && <>
+    {area === "admin" && section === "clients" && <section className="admin-directory-workspace">
+      <div className="admin-workspace-metrics">
+        <div className="panel admin-workspace-metric"><span className="summary-label">Total clients</span><span className="summary-value">—</span><span className="summary-foot">No client records connected</span></div>
+        <div className="panel admin-workspace-metric"><span className="summary-label">Active relationships</span><span className="summary-value">—</span><span className="summary-foot">No relationship status data</span></div>
+        <div className="panel admin-workspace-metric"><span className="summary-label">KYC pending</span><span className="summary-value">—</span><span className="summary-foot">No verification queue</span></div>
+        <div className="panel admin-workspace-metric"><span className="summary-label">Needs attention</span><span className="summary-value">—</span><span className="summary-foot">No review flags available</span></div>
+      </div>
+      <section className="panel module-table-panel">
+        <div className="panel-head module-table-head"><div><h2 className="panel-title">Client directory</h2><p className="section-caption">A central register for client identity references and relationship status.</p></div><span className="panel-note">0 clients</span></div>
+        <div className="module-toolbar"><label className="module-search"><Search size={15} /><input aria-label="Search client directory" placeholder="Search by client name or reference" disabled /></label><div className="module-toolbar-actions"><button className="module-filter" type="button" disabled><Filter size={14} /> Filters</button><button className="module-filter" type="button" disabled><Download size={14} /> Export</button></div></div>
+        <div className="directory-filter-row" aria-label="Client directory views"><span className="directory-filter active">All clients</span><span className="directory-filter">Individual</span><span className="directory-filter">Corporate</span><span className="directory-filter">Archived</span></div>
+        <div className="table-scroll"><table className="data-table"><thead><tr>{["Client", "Client reference", "Segment", "KYC status", "Relationship", "Last updated"].map((column) => <th key={column}>{column}</th>)}</tr></thead></table></div>
+        <div className="module-empty"><span className="empty-icon"><FileSearch size={19} /></span><h2 className="empty-title">No client records yet</h2><p className="empty-copy">The directory is empty because this project has no database connected. Client identities, notes, and relationship details are not fabricated for the preview.</p><span className="empty-state-label">0 client records</span></div>
+      </section>
+      <div className="panel directory-guidance"><span className="info-card-icon"><ShieldCheck size={17} /></span><div><h3>Client data access</h3><p>In a production environment, client records must be scoped by server-verified operator permissions. Client ownership and private notes must never rely on browser-supplied identifiers.</p></div></div>
+    </section>}
+
+    {area === "admin" && section === "kyc-risk" && <section className="admin-kyc-workspace">
+      <div className="admin-workspace-metrics">
+        <div className="panel admin-workspace-metric"><span className="summary-label">Awaiting review</span><span className="summary-value">—</span><span className="summary-foot">No pending submissions</span></div>
+        <div className="panel admin-workspace-metric"><span className="summary-label">Approved</span><span className="summary-value">—</span><span className="summary-foot">No review history connected</span></div>
+        <div className="panel admin-workspace-metric"><span className="summary-label">Rejected</span><span className="summary-value">—</span><span className="summary-foot">No decision records connected</span></div>
+        <div className="panel admin-workspace-metric"><span className="summary-label">Risk assessments due</span><span className="summary-value">—</span><span className="summary-foot">No risk profiles connected</span></div>
+      </div>
+      <section className="panel module-table-panel">
+        <div className="panel-head module-table-head"><div><h2 className="panel-title">Verification review queue</h2><p className="section-caption">Review identity evidence, record decisions, and retain a complete review history.</p></div><span className="panel-note">0 submissions</span></div>
+        <div className="kyc-queue-tabs" aria-label="KYC review status views"><span className="kyc-queue-tab active">Pending <span>—</span></span><span className="kyc-queue-tab">Approved <span>—</span></span><span className="kyc-queue-tab">Rejected <span>—</span></span></div>
+        <div className="module-toolbar"><label className="module-search"><Search size={15} /><input aria-label="Search KYC reviews" placeholder="Search client reference" disabled /></label><div className="module-toolbar-actions"><button className="module-filter" type="button" disabled><Filter size={14} /> Review filters</button></div></div>
+        <div className="table-scroll"><table className="data-table"><thead><tr>{["Client reference", "Verification type", "Submitted", "Risk level", "Assigned reviewer", "Review status"].map((column) => <th key={column}>{column}</th>)}</tr></thead></table></div>
+        <div className="module-empty"><span className="empty-icon"><ShieldCheck size={19} /></span><h2 className="empty-title">No verification reviews waiting</h2><p className="empty-copy">No KYC records are connected to this preview. Identity evidence, risk ratings, and review decisions will only appear from authorised records.</p><span className="empty-state-label">No review actions available</span></div>
+      </section>
+      <div className="kyc-policy-grid">
+        <div className="panel directory-guidance"><span className="info-card-icon"><ShieldCheck size={17} /></span><div><h3>Evidence handling</h3><p>Identity documents belong in private storage. Access must be checked server-side and temporary download links issued only after authorisation.</p></div></div>
+        <div className="panel directory-guidance"><span className="info-card-icon"><ClipboardList size={17} /></span><div><h3>Review history</h3><p>Approval, rejection, and risk changes should create dated review events. Previous decisions must remain available for audit.</p></div></div>
+      </div>
+    </section>}
+
+    {!(area === "client" && section === "profile") && !(area === "admin" && (section === "clients" || section === "kyc-risk")) && <>
     <section className="panel module-table-panel">
       <div className="panel-head module-table-head"><div><h2 className="panel-title">{moduleConfig.intro}</h2><p className="section-caption">A structured view ready for authorised records.</p></div><span className="panel-note">0 records</span></div>
       <div className="module-toolbar"><label className="module-search"><Search size={15} /><input aria-label={`Search ${moduleConfig.title}`} placeholder={`Search ${moduleConfig.title.toLowerCase()}`} disabled /></label><div className="module-toolbar-actions"><button className="module-filter" type="button" disabled><Filter size={14} /> Filters</button><button className="module-filter" type="button" disabled><Download size={14} /> Export</button></div></div>
