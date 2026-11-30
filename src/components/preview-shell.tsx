@@ -134,7 +134,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
             {secondaryLinks.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href || pathname.startsWith(item.href + "/");
-              return <Link key={item.href} href={item.href} className={active ? "mobile-more-link active" : "mobile-more-link"} onClick={() => setMoreOpen(false)}>
+              return <Link key={item.href} href={item.href} className={active ? "mobile-more-link active" : "mobile-more-link"} aria-current={active ? "page" : undefined} onClick={closeMore}>
                 <Icon size={18} aria-hidden="true" /><span>{item.label}</span>
               </Link>;
             })}
