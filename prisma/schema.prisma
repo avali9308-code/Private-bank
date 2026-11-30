@@ -675,6 +675,7 @@ model PortfolioPosition {
 
   portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Restrict)
   product   Product   @relation(fields: [productId], references: [id], onDelete: Restrict)
+  valuations PositionValuation[]
 
   @@unique([portfolioId, productId])
   @@index([productId])
@@ -732,10 +733,48 @@ model PortfolioValuation {
   createdAt         DateTime @default(now()) @db.Timestamptz(6)
 
   portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Restrict)
+  positionValuations PositionValuation[]
 
   @@unique([portfolioId, asOf, baseCurrency])
   @@index([portfolioId, asOf])
   @@map("portfolio_valuations")
+}
+
+
+model PositionValuation {
+  id                    String   @id @default(uuid()) @db.Uuid
+  portfolioValuationId  String   @db.Uuid
+  positionId            String   @db.Uuid
+  quantity              Decimal  @db.Decimal(28, 10)
+  unitPrice             Decimal  @db.Decimal(28, 10)
+  priceCurrency         String   @db.Char(3)
+  marketValue           Decimal  @db.Decimal(24, 8)
+  fxRateToBase          Decimal? @db.Decimal(24, 12)
+  marketValueBase       Decimal  @db.Decimal(24, 8)
+  priceSource           String   @db.VarChar(120)
+  pricedAt              DateTime @db.Timestamptz(6)
+  createdAt             DateTime @default(now()) @db.Timestamptz(6)
+
+  portfolioValuation PortfolioValuation @relation(fields: [portfolioValuationId], references: [id], onDelete: Restrict)
+  position           PortfolioPosition  @relation(fields: [positionId], references: [id], onDelete: Restrict)
+
+  @@unique([portfolioValuationId, positionId])
+  @@index([positionId, pricedAt])
+  @@map("position_valuations")
+}
+
+model FxRate {
+  id          String   @id @default(uuid()) @db.Uuid
+  baseCurrency String  @db.Char(3)
+  quoteCurrency String @db.Char(3)
+  rate        Decimal  @db.Decimal(24, 12)
+  source      String   @db.VarChar(120)
+  asOf        DateTime @db.Timestamptz(6)
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([baseCurrency, quoteCurrency, source, asOf])
+  @@index([baseCurrency, quoteCurrency, asOf])
+  @@map("fx_rates")
 }
 
 model Document {
