@@ -34,6 +34,14 @@ The initial Next.js 15 App Router scaffold is now present under `src/app`.
 - `/preview/client/[section]` — client account, portfolio, holdings, transaction, document, statement, notification, message, and settings previews
 - `/preview/admin/[section]` — dedicated client directory, KYC & risk, portfolio, product catalogue, reporting, document, audit, and system-settings workspaces
 
+Responsive presentation:
+- Desktop keeps the full navigation rail, multi-column dashboard layouts, and wide data-table structure.
+- Tablet uses a compact icon rail and reflows workspace grids to preserve usable content width.
+- Mobile uses a dedicated top bar and fixed primary navigation with a secondary More menu; it is not a compressed desktop layout.
+- Empty table previews switch to readable field summaries on phones; full table headers remain available on larger screens.
+- Narrow layouts are specifically tuned down to 320 CSS pixels, with horizontal scrolling limited to data regions where a full table is needed.
+- Reduced-motion preferences and keyboard focus visibility are respected.
+
 The preview routes are public and are not authenticated or authorized. They contain no live client or financial data; search, filtering, export, review, and configuration controls are intentionally disabled. No database or storage service is connected. These pages must not be treated as operational banking pages. Authentication and server-side authorization must be implemented before protected data or actions are added.
 
 Local development:
