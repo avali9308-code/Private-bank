@@ -23,7 +23,13 @@ enum RoleCode {
   CLIENT
 }
 
-enum OneTimeTokenPurpose {\n  EMAIL_VERIFICATION\n  PASSWORD_RESET\n  MFA_CHALLENGE\n}\n\nenum MfaMethodType {
+enum OneTimeTokenPurpose {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+  MFA_CHALLENGE
+}
+
+enum MfaMethodType {
   TOTP
   WEBAUTHN
   EMAIL_OTP
