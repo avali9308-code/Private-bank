@@ -47,7 +47,8 @@ export default async function PreviewModulePage({ params }: { params: Promise<{ 
 
     <section className="panel module-table-panel">
       <div className="panel-head module-table-head"><div><h2 className="panel-title">{module.intro}</h2><p className="section-caption">A structured view ready for authorised records.</p></div><span className="panel-note">0 records</span></div>
-      <div className="module-toolbar"><div className="module-search"><Search size={15} /><span>Search {module.title.toLowerCase()}</span></div><div className="module-toolbar-actions"><span className="module-filter"><Filter size={14} /> Filters</span><span className="module-filter"><Download size={14} /> Export</span></div></div>
+      <div className="module-toolbar"><label className="module-search"><Search size={15} /><input aria-label={`Search ${module.title}`} placeholder={`Search ${module.title.toLowerCase()}`} disabled /></label><div className="module-toolbar-actions"><button className="module-filter" type="button" disabled><Filter size={14} /> Filters</button><button className="module-filter" type="button" disabled><Download size={14} /> Export</button></div></div>
+      <div className="module-view-row"><span>Workspace views</span><div>{module.actions.map((action) => <span className="module-view-chip" key={action}>{action}</span>)}</div></div>
       <div className="table-scroll"><table className="data-table"><thead><tr>{module.columns.map((column) => <th key={column}>{column}</th>)}</tr></thead></table></div>
       <div className="module-empty"><span className="empty-icon"><FileSearch size={19} /></span><h2 className="empty-title">{module.emptyTitle}</h2><p className="empty-copy">{module.emptyCopy}</p><span className="empty-state-label">No records to display</span></div>
     </section>
