@@ -929,3 +929,30 @@ a { color: inherit; text-decoration: none; }
 .compact-empty {
   color:#68766f;
 }
+
+/* Maintain readable contrast for secondary labels and disabled preview controls */
+.eyebrow,
+.panel-note,
+.section-caption,
+.metric-foot,
+.summary-label,
+.summary-foot,
+.status-value:not(.status-ready),
+.module-breadcrumb,
+.module-view-row,
+.module-view-chip,
+.module-filter,
+.directory-filter,
+.audit-filter,
+.data-table th,
+.profile-card-heading p,
+.profile-preview-card dd,
+.kyc-queue-tab span,
+.allocation-empty small,
+.control-list em,
+.document-class-card small,
+.settings-status-list em,
+.module-search,
+.module-search input::placeholder {
+  color:#68766f;
+}
