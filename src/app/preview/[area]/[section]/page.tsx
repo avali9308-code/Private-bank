@@ -54,6 +54,7 @@ export default async function PreviewModulePage({ params }: { params: Promise<{ 
       <p className="profile-preview-note"><ShieldCheck size={15} /> Profile values and security controls are intentionally unavailable in this public design preview.</p>
     </section>}
 
+    {!(area === "client" && section === "profile") && <>
     <section className="panel module-table-panel">
       <div className="panel-head module-table-head"><div><h2 className="panel-title">{moduleConfig.intro}</h2><p className="section-caption">A structured view ready for authorised records.</p></div><span className="panel-note">0 records</span></div>
       <div className="module-toolbar"><label className="module-search"><Search size={15} /><input aria-label={`Search ${moduleConfig.title}`} placeholder={`Search ${moduleConfig.title.toLowerCase()}`} disabled /></label><div className="module-toolbar-actions"><button className="module-filter" type="button" disabled><Filter size={14} /> Filters</button><button className="module-filter" type="button" disabled><Download size={14} /> Export</button></div></div>
@@ -66,5 +67,7 @@ export default async function PreviewModulePage({ params }: { params: Promise<{ 
       <div className="panel module-info-card"><span className="info-card-icon"><CircleHelp size={17} /></span><div><h3>About this workspace</h3><p>{moduleConfig.description} This page is a visual layout preview; data access and actions are not enabled.</p></div></div>
       <div className="panel module-info-card"><span className="info-card-icon"><ShieldCheck size={17} /></span><div><h3>Data protection</h3><p>Records will require server-side authorisation and access checks before they can be displayed or changed.</p></div></div>
     </section>
+    </>}
+
   </PreviewShell>;
 }
