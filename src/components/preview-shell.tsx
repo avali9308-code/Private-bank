@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  Activity, Archive, Bell, BriefcaseBusiness, ChartNoAxesCombined, FileText,
+  Activity, Archive, Bell, BriefcaseBusiness, ChartLine, FileText,
   FolderLock, LayoutDashboard, MessageSquare, Package, Settings, ShieldCheck,
   Users, WalletCards
 } from "lucide-react";
@@ -10,27 +10,27 @@ type Area = "client" | "admin";
 
 const clientLinks = [
   { href: "/preview/client", label: "Overview", icon: LayoutDashboard },
-  { href: "/preview/client", label: "Accounts", icon: WalletCards },
+  { href: "/preview/client/accounts", label: "Accounts", icon: WalletCards },
   { href: "/preview/client", label: "Portfolio", icon: ChartNoAxesCombined },
-  { href: "/preview/client", label: "Holdings", icon: BriefcaseBusiness },
-  { href: "/preview/client", label: "Transactions", icon: Activity },
-  { href: "/preview/client", label: "Documents", icon: FolderLock },
-  { href: "/preview/client", label: "Statements", icon: FileText },
-  { href: "/preview/client", label: "Notifications", icon: Bell },
-  { href: "/preview/client", label: "Messages", icon: MessageSquare },
-  { href: "/preview/client", label: "Settings", icon: Settings }
+  { href: "/preview/client/holdings", label: "Holdings", icon: BriefcaseBusiness },
+  { href: "/preview/client/transactions", label: "Transactions", icon: Activity },
+  { href: "/preview/client/documents", label: "Documents", icon: FolderLock },
+  { href: "/preview/client/statements", label: "Statements", icon: FileText },
+  { href: "/preview/client/notifications", label: "Notifications", icon: Bell },
+  { href: "/preview/client/messages", label: "Messages", icon: MessageSquare },
+  { href: "/preview/client/settings", label: "Settings", icon: Settings }
 ];
 
 const adminLinks = [
   { href: "/preview/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/preview/admin", label: "Clients", icon: Users },
-  { href: "/preview/admin", label: "KYC & Risk", icon: ShieldCheck },
+  { href: "/preview/admin/clients", label: "Clients", icon: Users },
+  { href: "/preview/admin/kyc-risk", label: "KYC & Risk", icon: ShieldCheck },
   { href: "/preview/admin", label: "Portfolios", icon: ChartNoAxesCombined },
-  { href: "/preview/admin", label: "Products", icon: Package },
-  { href: "/preview/admin", label: "Reports", icon: FileText },
-  { href: "/preview/admin", label: "Documents", icon: FolderLock },
-  { href: "/preview/admin", label: "Audit", icon: Archive },
-  { href: "/preview/admin", label: "Settings", icon: Settings }
+  { href: "/preview/admin/products", label: "Products", icon: Package },
+  { href: "/preview/admin/reports", label: "Reports", icon: FileText },
+  { href: "/preview/admin/documents", label: "Documents", icon: FolderLock },
+  { href: "/preview/admin/audit", label: "Audit", icon: Archive },
+  { href: "/preview/admin/settings", label: "Settings", icon: Settings }
 ];
 
 export function PreviewShell({ area, children }: { area: Area; children: ReactNode }) {
