@@ -46,7 +46,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
   const secondaryLinks = links.filter((item) => !primaryHrefs.includes(item.href));
   const [moreOpen, setMoreOpen] = useState(false);
   const moreButtonRef = useRef<HTMLButtonElement>(null);
-  const moreMenuRef = useRef<HTMLElement>(null);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
   const closeMore = () => {
     setMoreOpen(false);
     moreButtonRef.current?.focus();
