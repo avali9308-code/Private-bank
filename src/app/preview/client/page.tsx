@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BriefcaseBusiness, CalendarDays, FileText, ShieldCheck, Wallet, PieChart, Clock3, ChevronRight } from "lucide-react";
+import { ArrowUpRight, CalendarDays, FileText, ShieldCheck, Wallet, PieChart, Clock3, ChevronRight } from "lucide-react";
 import { PreviewShell } from "@/components/preview-shell";
 
 const shortcuts = [
