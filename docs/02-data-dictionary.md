@@ -42,7 +42,7 @@ The Prisma schema is the canonical first implementation of the relational model.
 | product_versions | Effective-dated product terms | Product + version unique; terms JSON |
 | portfolio_positions | Current position state | Portfolio + product unique; exact Decimal quantity |
 | portfolio_transactions | Append-oriented transaction/event history | Portfolio, optional product, reversal self-reference, idempotency key |
-| portfolio_valuations | Point-in-time portfolio valuation | Portfolio + as-of + currency unique; source and methodology |
+| portfolio_valuations | Point-in-time portfolio valuation | Portfolio + as-of + currency unique; source and methodology |\n| position_valuations | Position-level valuation within a portfolio snapshot | Snapshot + position unique; source price, FX rate, valuation time |\n| fx_rates | Timestamped currency conversion observations | Base + quote + source + as-of unique; no implicit current-rate assumption |
 
 ## Documents and communication
 
@@ -83,7 +83,7 @@ The Prisma schema is the canonical first implementation of the relational model.
 - All amounts carry a currency code. Do not aggregate across currencies without a timestamped FX rate and an explicit conversion methodology.
 - portfolio_transactions are event history. Correct errors with reversal/adjustment records; do not overwrite posted events.
 - portfolio_positions is a maintained current-state projection. Reconciliation against transaction events is required.
-- portfolio_valuations records snapshots and valuation source/methodology; it is not a live price feed.
+- portfolio_valuations records snapshots and valuation source/methodology; it is not a live price feed.\n- position_valuations records the per-holding values used to build a snapshot.\n- fx_rates records timestamped FX observations; reports must select an explicit rate source and as-of policy.
 
 ## Deletion and retention
 
