@@ -649,3 +649,33 @@ a { color: inherit; text-decoration: none; }
   .module-table-head .panel-note { align-self:flex-start; }
   .profile-preview-card dl > div { align-items:flex-start; flex-direction:column; gap:4px; }
 }
+
+/* Landing page uses its own responsive composition */
+@media (min-width:1101px) {
+  .preview-home { padding:48px; }
+  .preview-card { padding:48px 52px; }
+}
+@media (max-width:760px) {
+  .preview-home {
+    min-height:100svh;
+    align-items:start;
+    padding:16px;
+  }
+  .preview-card {
+    width:100%;
+    border-radius:15px;
+    padding:25px 20px 23px;
+  }
+  .preview-card > .brand { margin-bottom:25px !important; }
+  .preview-card .page-title { font-size:30px; line-height:1.16; }
+  .preview-card .page-subtitle { font-size:13px; line-height:1.7; }
+  .preview-card .notice { align-items:flex-start; padding:13px; font-size:10px; line-height:1.65; }
+  .preview-links { grid-template-columns:1fr; gap:9px; margin-top:20px; }
+  .preview-link { min-height:58px; padding:0 14px; font-size:12px; }
+  .preview-card > .panel-note { align-items:flex-start !important; font-size:9px; line-height:1.6; }
+}
+@media (max-width:380px) {
+  .preview-home { padding:11px; }
+  .preview-card { padding:22px 16px 19px; }
+  .preview-card .page-title { font-size:27px; }
+}
