@@ -69,6 +69,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
 
   return (
     <div className="shell">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <aside className="sidebar">
         <Link href="/" className="brand" aria-label="Private Banking Platform home">
           <span className="brand-mark">P</span>
@@ -124,7 +125,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
           <span className="topbar-title">{isAdmin ? "Operator workspace" : "Client portal"}</span>
           <span className="preview-pill">Design preview · No authentication</span>
         </header>
-        <main className="content">{children}</main>
+        <main id="main-content" className="content" tabIndex={-1}>{children}</main>
       </div>
     </div>
   );
