@@ -836,3 +836,19 @@ a { color: inherit; text-decoration: none; }
   .mobile-column-list > div { gap:6px; }
   .mobile-column-chip { min-height:34px; padding:6px 8px; font-size:9px; }
 }
+
+/* Avoid horizontal table headers competing with the empty state on phones */
+@media (max-width:760px) {
+  .admin-data-table-scroll { display:none; }
+  .admin-mobile-field-list { display:grid; }
+}
+
+/* Respect operating-system reduced-motion preferences */
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
