@@ -8,7 +8,9 @@ const workspaces = [
   { href: "/preview/admin/portfolios", title: "Portfolio oversight", description: "Positions, valuations, and history", icon: BriefcaseBusiness },
   { href: "/preview/admin/products", title: "Product catalogue", description: "Funds, equities, bonds, and deposits", icon: ClipboardList },
   { href: "/preview/admin/documents", title: "Document oversight", description: "Classification and retention status", icon: FileSearch },
-  { href: "/preview/admin/reports", title: "Reports", description: "Statements and management reporting", icon: FileText }
+  { href: "/preview/admin/reports", title: "Reports", description: "Statements and management reporting", icon: FileText },
+  { href: "/preview/admin/audit", title: "Audit trail", description: "Security events and operator activity", icon: Activity },
+  { href: "/preview/admin/settings", title: "System settings", description: "Access, security, and platform controls", icon: Settings2 }
 ];
 
 export default function AdminPreviewPage() {
@@ -35,7 +37,7 @@ export default function AdminPreviewPage() {
         <section className="panel metric-card"><div className="metric-topline"><span className="metric-label">Portfolio valuations</span><ArrowUpRight size={17} /></div><div className="metric-value">—</div><div className="metric-foot">No valuation records connected</div></section>
       </div>
 
-      <div className="section-heading"><div><h2 className="section-title">Management areas</h2><p className="section-caption">Navigate to each workspace preview.</p></div><span className="panel-note">6 core workspaces</span></div>
+      <div className="section-heading"><div><h2 className="section-title">Management areas</h2><p className="section-caption">Navigate to each workspace preview.</p></div><span className="panel-note">8 management workspaces</span></div>
       <div className="admin-workspace-grid">
         {workspaces.map((item) => { const Icon = item.icon; return <Link href={item.href} className="admin-workspace-card panel" key={item.href}>
           <span className="workspace-icon"><Icon size={19} /></span><span className="workspace-copy"><span className="workspace-title">{item.title}</span><span className="workspace-description">{item.description}</span></span><ChevronRight size={17} className="shortcut-arrow" />
