@@ -123,13 +123,13 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
               <Icon size={18} strokeWidth={1.8} aria-hidden="true" /><span>{item.label === "Overview" ? "Home" : item.label}</span>
             </Link>;
           })}
-          <button ref={moreButtonRef} type="button" className={moreOpen || isSecondaryActive ? "mobile-nav-link active" : "mobile-nav-link"} aria-haspopup="true" aria-expanded={moreOpen} aria-controls="mobile-more-menu" onClick={() => setMoreOpen((open) => !open)}>
+          <button ref={moreButtonRef} type="button" className={moreOpen || isSecondaryActive ? "mobile-nav-link active" : "mobile-nav-link"} aria-haspopup="dialog" aria-expanded={moreOpen} aria-controls="mobile-more-menu" onClick={() => setMoreOpen((open) => !open)}>
             <span className="mobile-more-icon">•••</span><span>More</span>
           </button>
         </nav>
         {moreOpen && <button type="button" className="mobile-more-backdrop" aria-label="Close navigation menu" tabIndex={-1} onClick={closeMore} />}
-        {moreOpen && <nav ref={moreMenuRef} id="mobile-more-menu" className="mobile-more-menu" aria-label="More navigation">
-          <div className="mobile-more-heading"><span>{isAdmin ? "Management" : "Your account"}</span><button type="button" onClick={closeMore} aria-label="Close menu">×</button></div>
+        {moreOpen && <div ref={moreMenuRef} id="mobile-more-menu" className="mobile-more-menu" role="dialog" aria-modal="true" aria-labelledby="mobile-more-heading">
+          <div className="mobile-more-heading"><span id="mobile-more-heading">{isAdmin ? "Management" : "Your account"}</span><button type="button" onClick={closeMore} aria-label="Close menu">×</button></div>
           <div className="mobile-more-grid">
             {secondaryLinks.map((item) => {
               const Icon = item.icon;
@@ -139,7 +139,7 @@ export function PreviewShell({ area, children }: { area: Area; children: ReactNo
               </Link>;
             })}
           </div>
-        </nav>}
+        </div>}
         <header className="topbar">
           <span className="topbar-title">{isAdmin ? "Operator workspace" : "Client portal"}</span>
           <span className="preview-pill">Design preview · No authentication</span>
