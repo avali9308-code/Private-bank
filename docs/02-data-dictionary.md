@@ -9,7 +9,7 @@ The Prisma schema is the canonical first implementation of the relational model.
 | users | Login identity and account lifecycle | Unique email; optional one-to-one client; status and soft-delete marker |
 | operator_seats | The single privileged operator seat | Singleton primary key; unique user reference |
 | auth_accounts | Auth.js external provider account links | Unique provider + providerAccountId |
-| session_records | Revocable session/JWT tracking | Stores hash of JWT ID, never raw JWT |
+| session_records | Revocable session/JWT tracking | Stores hash of JWT ID, never raw JWT |\n| one_time_tokens | Email verification, password reset, and MFA challenge tokens | Stores only one-way token hashes with purpose, expiry, and consumption state |
 | mfa_methods | Enrolled TOTP/WebAuthn/OTP authenticators | TOTP secret stored as authenticated ciphertext |
 | mfa_recovery_codes | One-time recovery code hashes | Unique hash; usedAt marks consumption |
 | roles | Two supported business roles | SUPER_ADMIN and CLIENT |
@@ -70,11 +70,11 @@ The Prisma schema is the canonical first implementation of the relational model.
 - client_profiles contains personal information. Restrict access at service and database roles; never include it in broad client list projections.
 - mfa_methods.secretCiphertext contains encrypted TOTP seed material. The encryption key must be stored outside PostgreSQL in a managed secret/KMS system; include key version metadata in the ciphertext envelope.
 - mfa_recovery_codes.codeHash stores only one-way hashes.
-- session_records.jwtIdHash stores only a keyed hash of the JWT ID.
+- session_records.jwtIdHash stores only a keyed hash of the JWT ID.\n- one_time_tokens.tokenHash stores only a one-way hash; token purpose, expiry, and one-time consumption are checked atomically.
 - documents stores a private storage object key, not a public URL. The object itself lives in a private bucket.
 - audit_logs.beforeData and afterData must be allowlisted/redacted. Never store passwords, tokens, MFA seeds, recovery codes, raw identity-document contents, or full payment credentials.
 - system_settings must never store raw secrets. isSecretRef indicates that a value is a non-sensitive reference to an external secret.
-- Provider access/refresh/ID tokens in auth_accounts require encryption-at-rest at the application/provider adapter layer or should be omitted when the application uses credentials-only authentication.
+- Provider access/refresh/ID tokens in auth_accounts require encryption-at-rest at the application/provider adapter layer or should be omitted when the application uses credentials-only authentication. The initial Auth.js design uses JWT sessions with custom credential/session services; it is not a drop-in stock Prisma Adapter schema. If OAuth/database adapter support is later required, implement and validate an explicit adapter mapping rather than assuming Auth.js model compatibility.
 
 ## Financial data semantics
 
