@@ -1,11 +1,14 @@
-import { defineConfig } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals.js";
-import nextTypeScript from "eslint-config-next/typescript.js";
+import { FlatCompat } from "@eslint/eslintrc";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-export default defineConfig([
-  ...nextVitals,
-  ...nextTypeScript,
+const compat = new FlatCompat({
+  baseDirectory: path.dirname(fileURLToPath(import.meta.url))
+});
+
+export default [
+  ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     ignores: [".next/**", "node_modules/**", "next-env.d.ts"]
   }
-]);
+];
