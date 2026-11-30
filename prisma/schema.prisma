@@ -23,7 +23,7 @@ enum RoleCode {
   CLIENT
 }
 
-enum MfaMethodType {
+enum OneTimeTokenPurpose {\n  EMAIL_VERIFICATION\n  PASSWORD_RESET\n  MFA_CHALLENGE\n}\n\nenum MfaMethodType {
   TOTP
   WEBAUTHN
   EMAIL_OTP
@@ -288,6 +288,24 @@ model SessionRecord {
   @@index([userId, revokedAt, expiresAt])
   @@index([expiresAt])
   @@map("session_records")
+}
+
+
+model OneTimeToken {
+  id          String               @id @default(uuid()) @db.Uuid
+  userId      String               @db.Uuid
+  purpose     OneTimeTokenPurpose
+  tokenHash   String               @unique @db.VarChar(128)
+  createdAt   DateTime             @default(now()) @db.Timestamptz(6)
+  expiresAt   DateTime             @db.Timestamptz(6)
+  consumedAt  DateTime?            @db.Timestamptz(6)
+  requestHash String?              @db.VarChar(128)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, consumedAt, expiresAt])
+  @@index([expiresAt])
+  @@map("one_time_tokens")
 }
 
 model MfaMethod {
